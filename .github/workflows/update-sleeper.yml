@@ -468,7 +468,7 @@ jobs:
               process.env.LABELS_REQUEST,
               `${JSON.stringify({ labels: ['data-pipeline', 'automated'] })}\n`,
             );
-            NODE
+          NODE
             gh api \
               --method PATCH \
               "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}" \
@@ -484,7 +484,7 @@ jobs:
             if (JSON.stringify(observedLabels) !== JSON.stringify(expectedLabels)) {
               throw new Error(`Pull request labels were not replaced exactly: ${observedLabels.join(', ')}`);
             }
-            NODE
+          NODE
             if [[ "${IS_DRAFT}" != "true" ]]; then
               gh pr ready "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --undo
             fi

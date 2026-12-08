@@ -10752,5 +10752,71 @@
     "week": 12,
     "round": null,
     "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-06",
+    "teamA": "Connor",
+    "teamB": "Joel",
+    "scoreA": 107.88,
+    "scoreB": 97.22,
+    "week": 13,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-06",
+    "teamA": "Nuss",
+    "teamB": "Snare",
+    "scoreA": 117.06,
+    "scoreB": 81.3,
+    "week": 13,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-06",
+    "teamA": "Plot",
+    "teamB": "Shemer",
+    "scoreA": 79.88,
+    "scoreB": 99.02,
+    "week": 13,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-06",
+    "teamA": "Shap",
+    "teamB": "Zook",
+    "scoreA": 69.34,
+    "scoreB": 128.76,
+    "week": 13,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-06",
+    "teamA": "Singer",
+    "teamB": "Rishi",
+    "scoreA": 92.0,
+    "scoreB": 107.3,
+    "week": 13,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-06",
+    "teamA": "Zubs",
+    "teamB": "Joe",
+    "scoreA": 72.16,
+    "scoreB": 79.88,
+    "week": 13,
+    "round": null,
+    "type": "Regular"
   }
 ]

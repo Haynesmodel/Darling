@@ -7,7 +7,7 @@
       "rows": 84,
       "season_max": 2026,
       "season_min": 2026,
-      "sha256": "sha256:8c179c6956fa52071311b35b058c256608cb73ebc77f49d465118a23e12dee53"
+      "sha256": "sha256:c190090b397ca52f796a0c5d2b3c7583b06b24f160101470b15f527b82215cc6"
     },
     "DraftSpot": {
       "bytes": 95227,
@@ -64,7 +64,7 @@
       "sha256": "sha256:54d03dadf88fe5e89ce969254c85fa23da051aa657738d9587d2d573c48d4e33"
     }
   },
-  "data_version": "sha256:8f53499ceef1ac54c907bbe932e1ba5f8f0d9683c7d4e42a22924b4c55ecbe15",
+  "data_version": "sha256:61dc283a5e0aa08a2721b0e6b33a3ca64eaf64d235cce974d191a89dd4bbfcae",
   "derived": {
     "bytes": 194292,
     "path": "assets/DerivedStats.json",

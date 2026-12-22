@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
-from scoring_completion import postseason_expected
+from scoring_completion import postseason_expected, validate_completed_matchups
 
 SCHEMA_VERSION = 1
 GENERATOR_VERSION = 2
@@ -277,28 +277,18 @@ def _matchup_index(
     return index
 
 
-def _validate_raw_matchups(matchups: dict[int, list[dict[str, Any]]], owners: dict[int, str], boundary: int) -> None:
+def _validate_raw_matchups(
+    matchups: dict[int, list[dict[str, Any]]], owners: dict[int, str], boundary: int, regular_max: int = 14
+) -> None:
     """Validate the complete Sleeper source used for player scoring."""
     for week in range(1, boundary + 1):
         rows = matchups.get(week)
         if not isinstance(rows, list):
             raise ValueError(f"matchup week {week} is missing")
-        seen_rosters: set[int] = set()
-        grouped: dict[Any, list[dict[str, Any]]] = defaultdict(list)
-        for row in rows:
-            if not isinstance(row, dict):
-                raise ValueError(f"matchup week {week} contains a malformed row")
-            roster_id = row.get("roster_id"); matchup_id = row.get("matchup_id")
-            if isinstance(roster_id, bool) or not isinstance(roster_id, int) or roster_id not in owners or roster_id in seen_rosters:
-                raise ValueError(f"matchup week {week} has invalid roster coverage")
-            if matchup_id is None or isinstance(matchup_id, (dict, list, bool)):
-                raise ValueError(f"matchup week {week} has an invalid matchup id")
-            points = row.get("points")
-            if isinstance(points, bool) or not isinstance(points, (int, float)) or not math.isfinite(points):
-                raise ValueError(f"matchup week {week} has invalid points")
-            seen_rosters.add(roster_id); grouped[matchup_id].append(row)
-        if seen_rosters != set(owners) or any(len(pair) != 2 for pair in grouped.values()):
-            raise ValueError(f"matchup week {week} has incomplete matchup coverage")
+        try:
+            validate_completed_matchups(rows, owners, allow_unpaired=week > regular_max)
+        except ValueError as error:
+            raise ValueError(f"matchup week {week}: {error}") from error
 
 
 def _movement_events(
@@ -845,7 +835,7 @@ def build_season(
         raise ValueError("resolved transaction boundary is invalid")
     completed_week = completed_week_override
     validate_current_snapshot(current, season, max_week, completed_week, set(owners))
-    _validate_raw_matchups(matchups, owners, completed_week)
+    _validate_raw_matchups(matchups, owners, completed_week, current.get("regular_season_max_week", 14))
     draft = _normalize_draft_asset(selected_draft, draft_picks, owners)
     transactions = normalize_transactions(transaction_rounds, owners, max_week)
     boundary_rosters = rosters_at_completed_week(rosters, owners, transactions, completed_week)

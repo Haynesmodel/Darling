@@ -108,6 +108,7 @@ test('offseason data uses the latest completed season instead of a stale week ca
   const currentSeason = {
     season: 2025,
     current_week: 17,
+    max_week: 17,
     regular_season_max_week: 14,
     playoff_rules: { regular_season_max_week: 14 },
     teams: [

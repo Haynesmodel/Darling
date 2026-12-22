@@ -72,8 +72,8 @@ test('resolves all six phases and regular-season boundary states', () => {
     [current([game({ status: 'live', scoreA: 50, scoreB: 45 })]), summary(), 'regular-season'],
     [current([game({ status: 'live', week: 14, scoreA: 50, scoreB: 45 })], { current_week: 14 }), summary(), 'regular-season'],
     [current([game({ status: 'live', week: 15, type: 'Playoff', round: 'Semifinal', scoreA: 50, scoreB: 45 })], { current_week: 15 }), summary(), 'postseason'],
-    [current([game({ status: 'final', scoreA: 100, scoreB: 90 })]), [], 'finalizing'],
-    [current([game({ status: 'final', scoreA: 100, scoreB: 90 })]), summary(), 'offseason'],
+    [current([game({ week: 17, status: 'final', scoreA: 100, scoreB: 90 })]), [], 'finalizing'],
+    [current([game({ week: 17, status: 'final', scoreA: 100, scoreB: 90 })]), summary(), 'offseason'],
   ];
   for (const [currentSeason, seasonSummaries, phase] of cases) {
     assert.equal(domain.resolveSeasonPresentation({ currentSeason, seasonSummaries, leagueGames: [] }).phase, phase);
@@ -91,6 +91,23 @@ test('resolves all six phases and regular-season boundary states', () => {
     },
   );
   assert.equal(domain.resolveSeasonPresentation({ selectedSeason: null, currentSeason: current([game({ status: 'live' })]), seasonSummaries: [], leagueGames: [] }).phase, 'regular-season');
+});
+
+test('completed rounds keep the season active when the next matchups are unavailable', () => {
+  for (const [week, currentWeek, type, phase] of [
+    [13, 14, 'Regular', 'regular-season'],
+    [14, 15, 'Regular', 'postseason'],
+    [15, 16, 'Playoff', 'postseason'],
+  ]) {
+    const currentSeason = current(
+      [game({ week, type, status: 'final', scoreA: 100, scoreB: 90 })],
+      { current_week: currentWeek, weeks_fetched: [week] },
+    );
+    const state = domain.resolveSeasonPresentation({ currentSeason, seasonSummaries: [], leagueGames: [] });
+    assert.equal(state.phase, phase);
+    assert.equal(state.spotlightWeek, week);
+    assert.equal(state.isLive, false);
+  }
 });
 
 test('selected older season is historical while a newer current asset exists', () => {

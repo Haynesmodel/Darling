@@ -10818,5 +10818,115 @@
     "week": 13,
     "round": null,
     "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-13",
+    "teamA": "Joel",
+    "teamB": "Shemer",
+    "scoreA": 169.94,
+    "scoreB": 110.56,
+    "week": 14,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-13",
+    "teamA": "Nuss",
+    "teamB": "Joe",
+    "scoreA": 101.18,
+    "scoreB": 66.34,
+    "week": 14,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-13",
+    "teamA": "Plot",
+    "teamB": "Connor",
+    "scoreA": 108.24,
+    "scoreB": 73.44,
+    "week": 14,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-13",
+    "teamA": "Rishi",
+    "teamB": "Zook",
+    "scoreA": 94.64,
+    "scoreB": 93.3,
+    "week": 14,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-13",
+    "teamA": "Singer",
+    "teamB": "Shap",
+    "scoreA": 115.78,
+    "scoreB": 125.78,
+    "week": 14,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-13",
+    "teamA": "Zubs",
+    "teamB": "Snare",
+    "scoreA": 95.28,
+    "scoreB": 133.96,
+    "week": 14,
+    "round": null,
+    "type": "Regular"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-20",
+    "teamA": "Nuss",
+    "teamB": "Joel",
+    "scoreA": 143.48,
+    "scoreB": 83.16,
+    "week": 15,
+    "round": "Wild Card",
+    "type": "Playoff"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-20",
+    "teamA": "Plot",
+    "teamB": "Connor",
+    "scoreA": 75.64,
+    "scoreB": 114.38,
+    "week": 15,
+    "round": "Wild Card",
+    "type": "Playoff"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-20",
+    "teamA": "Zook",
+    "teamB": "Shemer",
+    "scoreA": 117.1,
+    "scoreB": 80.2,
+    "week": 15,
+    "round": "Saunders Wild Card",
+    "type": "Saunders"
+  },
+  {
+    "season": 2026,
+    "date": "2026-12-20",
+    "teamA": "Zubs",
+    "teamB": "Rishi",
+    "scoreA": 91.8,
+    "scoreB": 87.86,
+    "week": 15,
+    "round": "Saunders Wild Card",
+    "type": "Saunders"
   }
 ]

@@ -49,7 +49,11 @@ class StrictBoundaryTests(unittest.TestCase):
             raw[week] = []
             for index, roster_id in enumerate(sorted(owners), 1):
                 raw[week].append({"roster_id": roster_id, "matchup_id": (index + 1) // 2, "points": float(index)})
+        raw[15][-2]["matchup_id"] = None
+        raw[15][-1]["matchup_id"] = None
         _validate_raw_matchups(raw, owners, 15)
+        with self.assertRaises(ValueError):
+            _validate_raw_matchups(raw, owners, 15, regular_max=15)
         with self.assertRaises(ValueError): validate_current_snapshot({**snapshot, "games": [game for game in snapshot["games"] if not (game.get("week") == 15 and game.get("type") == "Playoff")]}, 2025, 17, 15, set(owners))
     def test_nonfinal_and_invalid_scores_fail(self):
         for status, score in [("live",1),("final",None),("final",float("nan")),("final",True)]:

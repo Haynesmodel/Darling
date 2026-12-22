@@ -96,7 +96,7 @@ test('resolves all six phases and regular-season boundary states', () => {
 test('completed rounds keep the season active when the next matchups are unavailable', () => {
   for (const [week, currentWeek, type, phase] of [
     [13, 14, 'Regular', 'regular-season'],
-    [14, 15, 'Regular', 'postseason'],
+    [14, 15, 'Regular', 'regular-season'],
     [15, 16, 'Playoff', 'postseason'],
   ]) {
     const currentSeason = current(

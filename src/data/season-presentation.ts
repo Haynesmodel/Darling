@@ -126,9 +126,8 @@ export function resolveSeasonPresentation(input: {
 
   const regularSeasonMax = currentSeason.playoff_rules?.regular_season_max_week
     ?? currentSeason.regular_season_max_week;
-  const activeWeek = games.some(game => game.status !== 'final') ? week : currentSeason.current_week ?? week;
   const spotlightGames = games.filter(game => game.week === week);
-  const postseason = (activeWeek !== null && activeWeek > regularSeasonMax)
+  const postseason = (week !== null && week > regularSeasonMax)
     || spotlightGames.some(game => game.type !== 'Regular' || Boolean(String(game.round || '').trim()));
   return {
     phase: postseason ? 'postseason' : 'regular-season',

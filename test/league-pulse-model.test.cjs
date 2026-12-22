@@ -36,9 +36,9 @@ test('season resolver covers every year-round phase and completion edge', () => 
     ['preseason', current([game()]), summary(), 'preseason'],
     ['regular live', current([game({ status: 'live', scoreA: 50, scoreB: 45 })]), summary(), 'regular-season'],
     ['postseason live', current([game({ week: 16, status: 'live', scoreA: 50, scoreB: 45, type: 'Playoff', round: 'Semi Final' })], { current_week: 16 }), summary(), 'postseason'],
-    ['finalizing', current([game({ status: 'final', scoreA: 100, scoreB: 90 })]), [], 'finalizing'],
-    ['offseason', current([game({ status: 'final', scoreA: 100, scoreB: 90 })]), summary(), 'offseason'],
-    ['duplicate champion', current([game({ status: 'final', scoreA: 100, scoreB: 90 })]), summary(2026, true), 'finalizing'],
+    ['finalizing', current([game({ week: 17, status: 'final', scoreA: 100, scoreB: 90 })]), [], 'finalizing'],
+    ['offseason', current([game({ week: 17, status: 'final', scoreA: 100, scoreB: 90 })]), summary(), 'offseason'],
+    ['duplicate champion', current([game({ week: 17, status: 'final', scoreA: 100, scoreB: 90 })]), summary(2026, true), 'finalizing'],
     ['empty current fallback', current([]), summary(), 'offseason'],
   ];
   for (const [label, currentSeason, seasonSummaries, expected] of cases) {
@@ -57,7 +57,7 @@ test('spotlight selection prioritizes live games and is independent of input ord
   assert.equal(a.isLive, true);
 });
 
-test('canonical current snapshot retains the prior year in review without mutating data', () => {
+test('canonical current snapshot builds League Pulse without mutating data', () => {
   const data = {
     leagueGames: JSON.parse(fs.readFileSync(path.join(root, 'assets/H2H.json'), 'utf8')),
     seasonSummaries: JSON.parse(fs.readFileSync(path.join(root, 'assets/SeasonSummary.json'), 'utf8')),
@@ -68,7 +68,6 @@ test('canonical current snapshot retains the prior year in review without mutati
   };
   const before = JSON.stringify(data);
   const model = pulse.buildLeaguePulseModel(data, { pathname: '/Darling/' });
-  assert.equal(model.state.phase, 'regular-season');
   assert.equal(model.state.season, 2026);
   assert.equal(model.yearInReview, null);
   assert.ok(model.hero.title);

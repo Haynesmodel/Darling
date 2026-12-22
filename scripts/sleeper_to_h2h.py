@@ -30,6 +30,8 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
+from scoring_completion import validate_completed_matchups
+
 API_BASE = "https://api.sleeper.app/v1"
 SCRIPT_DIR = Path(__file__).resolve().parent
 WEEK1_ANCHORS_PATH = Path(
@@ -131,31 +133,6 @@ def pair_matchups(matchups):
             continue
         by_mid.setdefault(mid, []).append(m)
     return [(items[0], items[1]) for items in by_mid.values() if len(items) == 2]
-
-def validate_completed_matchups(matchups, roster_ids):
-    expected = {int(value) for value in roster_ids}
-    seen = set(); mids = {}
-    for row in matchups:
-        if not isinstance(row, dict):
-            raise ValueError("completed week contains a malformed matchup row")
-        rid = row.get("roster_id"); mid = row.get("matchup_id")
-        if isinstance(rid, bool) or not isinstance(rid, int) or rid not in expected or rid in seen:
-            raise ValueError("completed week has invalid or duplicate roster coverage")
-        if mid is None or isinstance(mid, bool):
-            raise ValueError("completed week has an invalid matchup id")
-        try:
-            hash(mid)
-        except TypeError as error:
-            raise ValueError("completed week has an invalid matchup id") from error
-        seen.add(rid)
-        mids[mid] = mids.get(mid, 0) + 1
-    pairs = pair_matchups(matchups)
-    if len(seen) != len(expected) or len(pairs) * 2 != len(expected) or any(count != 2 for count in mids.values()):
-        raise ValueError("completed week has incomplete matchup coverage")
-    for a, b in pairs:
-        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in (a.get("points"), b.get("points"))):
-            raise ValueError("completed week has missing or invalid scores")
-    return pairs
 
 def round2(x):
     return float(f"{float(x):.2f}")
@@ -381,7 +358,12 @@ def main():
 
     for w in weeks:
         matchups = get_matchups(args.league, w)
-        pairs = validate_completed_matchups(matchups, roster_ids) if args.completed_through_week is not None and w <= args.completed_through_week else pair_matchups(matchups)
+        if args.completed_through_week is not None and w <= args.completed_through_week:
+            pairs = validate_completed_matchups(
+                matchups, roster_ids, allow_unpaired=w > args.regular_season_max_week
+            )
+        else:
+            pairs = pair_matchups(matchups)
         if not pairs:
             continue
 

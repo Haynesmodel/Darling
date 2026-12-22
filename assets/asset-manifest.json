@@ -1,13 +1,13 @@
 {
   "assets": {
     "CurrentSeason": {
-      "bytes": 28104,
+      "bytes": 29381,
       "path": "assets/CurrentSeason.json",
       "required": false,
-      "rows": 84,
+      "rows": 88,
       "season_max": 2026,
       "season_min": 2026,
-      "sha256": "sha256:8c179c6956fa52071311b35b058c256608cb73ebc77f49d465118a23e12dee53"
+      "sha256": "sha256:755dd9f4c132665128c39f949343836993b11b1e8fd4ef5bf0b9e75a354a053d"
     },
     "DraftSpot": {
       "bytes": 95227,
@@ -19,13 +19,13 @@
       "sha256": "sha256:eae28ae3a44e785325145c0294237adefce0a32c832864974a5a23b4d38703fb"
     },
     "H2H": {
-      "bytes": 194013,
+      "bytes": 196039,
       "path": "assets/H2H.json",
       "required": true,
-      "rows": 976,
+      "rows": 986,
       "season_max": 2026,
       "season_min": 2014,
-      "sha256": "sha256:8552f457dcd102d59d7d98d1c4db55a4bb49767c6488904942952e0f411781ed"
+      "sha256": "sha256:a2f8b7826e43ae739af0e249c611eee38eca17099aa3b6c1addb7f60a5c5edff"
     },
     "LeagueLore": {
       "bytes": 84838,
@@ -55,23 +55,23 @@
       "sha256": "sha256:2fac336af3e8324a1213fd34f39de5d574bcc0e5b99212ebba05ab007de8a11f"
     },
     "TransactionHistory": {
-      "bytes": 759410,
+      "bytes": 797178,
       "path": "assets/TransactionHistory.json",
       "required": false,
-      "rows": 941,
+      "rows": 1005,
       "season_max": 2026,
       "season_min": 2025,
-      "sha256": "sha256:54d03dadf88fe5e89ce969254c85fa23da051aa657738d9587d2d573c48d4e33"
+      "sha256": "sha256:c6f1586447cbfdb92f19d5c896a129fdba1ad7591a6aa685f67b2f858708b1d2"
     }
   },
-  "data_version": "sha256:8f53499ceef1ac54c907bbe932e1ba5f8f0d9683c7d4e42a22924b4c55ecbe15",
+  "data_version": "sha256:62e3f7cc0f60115425a0cf320c40b3075e8e0d3714da070ba9dca907947693c4",
   "derived": {
-    "bytes": 194292,
+    "bytes": 194593,
     "path": "assets/DerivedStats.json",
     "required": false,
-    "sha256": "sha256:babffde20f4123ccbb24d7114f6d3cda3f127cd1ff60bc32f5e36005db8cc146",
+    "sha256": "sha256:87197d2d0e3162fe55fdf3bc768426896049e4ab7dacd6964decbc77096a8a70",
     "source_hashes": {
-      "H2H": "sha256:8552f457dcd102d59d7d98d1c4db55a4bb49767c6488904942952e0f411781ed",
+      "H2H": "sha256:a2f8b7826e43ae739af0e249c611eee38eca17099aa3b6c1addb7f60a5c5edff",
       "Rivalries": "sha256:476e07f1f8d1af669854b1c4343770ca9c2539f99c6ebf3d8d5a8ae1a8cb51fa",
       "SeasonSummary": "sha256:2fac336af3e8324a1213fd34f39de5d574bcc0e5b99212ebba05ab007de8a11f"
     }

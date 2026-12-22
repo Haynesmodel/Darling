@@ -25,9 +25,10 @@ function finalizingAt(generatedAt) {
   const current = clone(canonicalCurrent);
   current.season = 2026;
   current.generated_at = generatedAt;
-  current.games = current.games.map(game => ({
+  current.games = current.games.slice(0, 1).map(game => ({
     ...game,
     season: 2026,
+    week: current.max_week,
     status: 'final',
   }));
   return current;
@@ -90,6 +91,19 @@ test('all-final incomplete summaries retain finalizing copy while aging and stal
   assert.equal(stale.status, 'stale');
   assert.match(aging.detail, /awaiting final summary data/);
   assert.match(stale.detail, /awaiting final summary data/);
+});
+
+test('completed playoff rounds stay in the weekly freshness cadence', () => {
+  const currentSeason = finalizingAt('2026-12-22T13:00:00.000Z');
+  currentSeason.current_week = 16;
+  currentSeason.games[0].week = 15;
+  const assessment = freshness.assessDataFreshness({
+    currentSeason,
+    seasonSummaries: summaries,
+    now: new Date('2026-12-22T18:00:00.000Z'),
+  });
+  assert.equal(assessment.status, 'current');
+  assert.doesNotMatch(assessment.detail, /awaiting final summary data/);
 });
 
 test('live score freshness changes just after 30 minutes', () => {

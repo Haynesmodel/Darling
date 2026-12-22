@@ -66,20 +66,6 @@ def matchup_status(week, current_week, game_date, cutoff, score_a, score_b, comp
 def canonical_pair(team_a, team_b):
     return tuple(sorted([str(team_a), str(team_b)]))
 
-def strict_completed_pairs(matchups, roster_ids):
-    expected = set(roster_ids); seen = set(); by_id = {}
-    for row in matchups:
-        if not isinstance(row, dict):
-            raise ValueError("completed week contains a malformed matchup row")
-        rid = row.get("roster_id"); mid = row.get("matchup_id")
-        if isinstance(rid, bool) or not isinstance(rid, int) or rid not in expected or rid in seen or mid is None:
-            raise ValueError("completed week has invalid or duplicate roster/matchup coverage")
-        seen.add(rid); by_id.setdefault(mid, []).append(row)
-    if seen != expected or any(len(rows) != 2 for rows in by_id.values()):
-        raise ValueError("completed week has incomplete matchup coverage")
-    return [(rows[0], rows[1]) for rows in by_id.values()]
-
-
 def postseason_fallback_rows(path, season, regular_season_max_week):
     if not path:
         return {}
@@ -115,6 +101,7 @@ def build_current_season_asset(args):
         playoff_pairs, saunders_pairs = sleeper.build_bracket_roster_pairs(args.league)
     fallback_rows = postseason_fallback_rows(args.h2h_fallback, args.season, args.regular_season_max_week)
 
+    roster_ids = {team["roster_id"] for team in teams_info}
     games = []
     fetched_weeks = []
     unclassified_postseason = {}
@@ -124,7 +111,12 @@ def build_current_season_asset(args):
             continue
 
         raw_matchups = sleeper.get_matchups(args.league, week)
-        pairs = strict_completed_pairs(raw_matchups, {int(team["roster_id"]) for team in teams_info}) if week <= completed_through_week else sleeper.pair_matchups(raw_matchups)
+        if week <= completed_through_week:
+            pairs = sleeper.validate_completed_matchups(
+                raw_matchups, roster_ids, allow_unpaired=week > args.regular_season_max_week
+            )
+        else:
+            pairs = sleeper.pair_matchups(raw_matchups)
         if not pairs:
             continue
 

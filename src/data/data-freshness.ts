@@ -1,4 +1,5 @@
 import type { CurrentSeasonData, SeasonSummaryRow } from './generated/asset-types';
+import { isSeasonScoringComplete } from './season-presentation';
 
 export const LIVE_SCORE_STALE_AFTER_MS = 30 * 60 * 1000;
 export const ACTIVE_DATA_AGING_AFTER_MS = 6 * 24 * 60 * 60 * 1000;
@@ -185,7 +186,7 @@ export function assessDataFreshness(input: DataFreshnessInput): DataFreshnessAss
     }, partialAssets);
   }
 
-  const allFinal = current.games.length > 0 && current.games.every(game => game.status === 'final');
+  const allFinal = isSeasonScoringComplete(current);
   const complete = summaryComplete(input.seasonSummaries, current.season);
   if (allFinal && complete) {
     return applyPartial({

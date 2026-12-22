@@ -19,6 +19,31 @@ class Completion:
     warnings: tuple[str, ...] = ()
 
 
+def validate_completed_matchups(matchups, roster_ids, *, allow_unpaired=False):
+    expected = {int(roster_id) for roster_id in roster_ids}
+    seen = set()
+    by_matchup = {}
+    for row in matchups:
+        if not isinstance(row, dict):
+            raise ValueError("completed week contains a malformed matchup row")
+        roster_id = row.get("roster_id")
+        if isinstance(roster_id, bool) or not isinstance(roster_id, int) or roster_id not in expected or roster_id in seen:
+            raise ValueError("completed week has invalid or duplicate roster coverage")
+        seen.add(roster_id)
+        points = row.get("points")
+        if isinstance(points, bool) or not isinstance(points, (int, float)) or not math.isfinite(points):
+            raise ValueError("completed week has missing or invalid scores")
+        matchup_id = row.get("matchup_id")
+        if matchup_id is None and allow_unpaired and "matchup_id" in row:
+            continue
+        if matchup_id is None or isinstance(matchup_id, (bool, list, dict)):
+            raise ValueError("completed week has an invalid matchup id")
+        by_matchup.setdefault(matchup_id, []).append(row)
+    if seen != expected or not by_matchup or any(len(rows) != 2 for rows in by_matchup.values()):
+        raise ValueError("completed week has incomplete matchup coverage")
+    return [(rows[0], rows[1]) for rows in by_matchup.values()]
+
+
 def postseason_expected(snapshot: dict[str, Any], regular_max: int) -> dict[int, dict[tuple[str, str], int]]:
     rules = snapshot.get("playoff_rules") if isinstance(snapshot, dict) else None
     if not isinstance(regular_max, int) or isinstance(regular_max, bool) or regular_max < 1:
@@ -159,7 +184,7 @@ def resolve_completion(*, season: int, max_week: int, week1_sunday: date,
         guard = datetime.combine(week1_sunday + timedelta(days=7 * (max_week - 1) + 2), time(13), timezone.utc)
         inferred = max_week if now >= guard else 0
         basis = "league_complete_after_guard" if inferred else "league_complete_before_guard"
-    elif status != "in_season":
+    elif status not in {"in_season", "post_season"}:
         inferred, basis = last_verified_completed, "verified_boundary_unknown_status"
     else:
         if state_season != season or not isinstance(state_type, str) or not state_type.strip():

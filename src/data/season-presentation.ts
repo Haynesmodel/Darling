@@ -58,6 +58,11 @@ function historicalState(
   };
 }
 
+export function isSeasonScoringComplete({ games, max_week }: CurrentSeasonData): boolean {
+  return games.some(game => game.week === max_week)
+    && games.every(game => game.status === 'final');
+}
+
 export function resolveSeasonPresentation(input: {
   selectedSeason?: number | null;
   currentSeason: CurrentSeasonData | null;
@@ -95,11 +100,9 @@ export function resolveSeasonPresentation(input: {
   const season = currentSeasonNumber;
   const week = spotlightWeek(games, currentSeason.current_week);
   const isLive = games.some(game => game.status === 'live');
-  const allFinal = games.every(game => game.status === 'final');
-  const scheduledOrLive = games.some(game => game.status === 'scheduled' || game.status === 'live');
   const summaryComplete = isSeasonSummaryComplete(seasonSummaries, season);
 
-  if (allFinal) {
+  if (isSeasonScoringComplete(currentSeason)) {
     return {
       phase: summaryComplete ? 'offseason' : 'finalizing',
       season,
@@ -121,23 +124,19 @@ export function resolveSeasonPresentation(input: {
     };
   }
 
-  if (scheduledOrLive) {
-    const regularSeasonMax = Number(currentSeason.playoff_rules?.regular_season_max_week
-      ?? currentSeason.regular_season_max_week);
-    const spotlightGames = week === null ? games : games.filter(game => Number(game.week) === week);
-    const postseason = (Number.isFinite(regularSeasonMax) && Number(week) > regularSeasonMax)
-      || spotlightGames.some(game => game.type !== 'Regular' || Boolean(String(game.round || '').trim()));
-    return {
-      phase: postseason ? 'postseason' : 'regular-season',
-      season,
-      spotlightWeek: week,
-      isLive,
-      summaryComplete,
-      source: 'current-season',
-    };
-  }
-
-  return historicalState(season, seasonSummaries);
+  const regularSeasonMax = currentSeason.playoff_rules?.regular_season_max_week
+    ?? currentSeason.regular_season_max_week;
+  const spotlightGames = games.filter(game => game.week === week);
+  const postseason = (week !== null && week > regularSeasonMax)
+    || spotlightGames.some(game => game.type !== 'Regular' || Boolean(String(game.round || '').trim()));
+  return {
+    phase: postseason ? 'postseason' : 'regular-season',
+    season,
+    spotlightWeek: week,
+    isLive,
+    summaryComplete,
+    source: 'current-season',
+  };
 }
 
 export function defaultCurrentViewForPhase(

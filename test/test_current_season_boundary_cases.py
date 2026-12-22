@@ -32,13 +32,6 @@ class CurrentSeasonBoundaryTests(unittest.TestCase):
         self.assertEqual(module.matchup_status(2, 1, date(2025, 9, 14), date(2025, 9, 15), 0, 0, 0, False), "scheduled")
         self.assertEqual(module.matchup_status(1, 1, date(2025, 9, 7), date(2025, 9, 8), 0, 0, 1, True), "final")
 
-    def test_completed_pair_validation_rejects_bad_shape_and_rosters(self):
-        valid = [{"roster_id": 1, "matchup_id": 1, "points": 0}, {"roster_id": 2, "matchup_id": 1, "points": 0}]
-        self.assertEqual(len(module.strict_completed_pairs(valid, {1, 2})), 1)
-        for rows in ([None, valid[1]], [{**valid[0], "roster_id": True}, valid[1]], [{**valid[0], "roster_id": 3}, valid[1]], valid[:1]):
-            with self.assertRaises(ValueError):
-                module.strict_completed_pairs(rows, {1, 2})
-
     def test_active_one_null_is_live_and_both_null_is_scheduled(self):
         self.assertEqual(self.build(80, None, 0)["games"][0]["status"], "live")
         self.assertIsNone(self.build(80, None, 0)["games"][0]["scoreB"])
@@ -50,10 +43,6 @@ class CurrentSeasonBoundaryTests(unittest.TestCase):
         for value in (None, True, "80", float("nan"), float("inf")):
             with self.assertRaises(ValueError):
                 self.build(value, 80, 1)
-
-    def test_invalid_completed_team_metadata_is_rejected(self):
-        with self.assertRaises(ValueError):
-            module.strict_completed_pairs([{"roster_id": 1, "matchup_id": 1, "points": 0}], {1, 2})
 
 
 if __name__ == "__main__":
